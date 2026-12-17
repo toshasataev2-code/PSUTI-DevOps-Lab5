@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kazan Events — Поиск</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Kazan Events</h1>
+            <p>Сервис поиска мероприятий Казани</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="search-section">
+            <h2>Поиск по каталогу</h2>
+            <p>Найдите события, артистов, площадки и серии мероприятий</p>
+
+            <form action="/" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Введите название или ключевое слово..."
+                    value="{{ query }}"
+                >
+                <button type="submit">Найти</button>
+            </form>
+        </section>
+
+        {% if query %}
+            <div class="query-info">
+                Результаты поиска по запросу:
+                <strong>{{ query }}</strong>
+            </div>
+
+            <p class="notice">
+                Подключение к API будет добавлено следующим этапом.
+            </p>
+        {% endif %}
+
+        <section class="results">
+
+            <div class="result-section">
+                <h3>События</h3>
+                <div class="result-content">
+                    <p>Здесь будут отображаться найденные события.</p>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3>Артисты</h3>
+                <div class="result-content">
+                    <p>Здесь будут отображаться найденные артисты.</p>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3>Площадки</h3>
+                <div class="result-content">
+                    <p>Здесь будут отображаться найденные площадки.</p>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3>Серии мероприятий</h3>
+                <div class="result-content">
+                    <p>Здесь будут отображаться найденные серии.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Kazan Events</p>
+    </footer>
+
+</body>
+</html>
