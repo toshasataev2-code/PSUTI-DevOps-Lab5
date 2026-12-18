@@ -5,82 +5,143 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kazan Events — Поиск</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <header class="header">
-        <div class="container">
-            <h1>Kazan Events</h1>
-            <p>Сервис поиска мероприятий Казани</p>
+<header class="header">
+    <div class="container">
+        <h1>Kazan Events</h1>
+        <p>Сервис поиска мероприятий Казани</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="search-section">
+        <h2>Поиск по каталогу</h2>
+        <p>Найдите события, артистов, площадки и серии мероприятий</p>
+
+        <form action="/" method="GET" class="search-form">
+            <input
+                type="text"
+                name="q"
+                placeholder="Введите название или ключевое слово..."
+                value="{{ query }}"
+                required
+            >
+            <button type="submit">Найти</button>
+        </form>
+    </section>
+
+    {% if query %}
+        <div class="query-info">
+            Результаты поиска по запросу:
+            <strong>{{ query }}</strong>
         </div>
-    </header>
-
-    <main class="container">
-
-        <section class="search-section">
-            <h2>Поиск по каталогу</h2>
-            <p>Найдите события, артистов, площадки и серии мероприятий</p>
-
-            <form action="/" method="GET" class="search-form">
-                <input
-                    type="text"
-                    name="q"
-                    placeholder="Введите название или ключевое слово..."
-                    value="{{ query }}"
-                >
-                <button type="submit">Найти</button>
-            </form>
-        </section>
-
-        {% if query %}
-            <div class="query-info">
-                Результаты поиска по запросу:
-                <strong>{{ query }}</strong>
-            </div>
-
-            <p class="notice">
-                Подключение к API будет добавлено следующим этапом.
-            </p>
-        {% endif %}
 
         <section class="results">
 
+            <!-- События -->
             <div class="result-section">
                 <h3>События</h3>
+
                 <div class="result-content">
-                    <p>Здесь будут отображаться найденные события.</p>
+                    {% for event in results.events["items"] %}
+                        <article class="result-item">
+                            <h4>{{ event.title }}</h4>
+
+                            {% if event.description %}
+                                <p>{{ event.description }}</p>
+                            {% endif %}
+
+                            {% if event.artist %}
+                                <p>Артист: {{ event.artist.name }}</p>
+                            {% endif %}
+
+                            {% if event.venue %}
+                                <p>Площадка: {{ event.venue.name }}</p>
+                            {% endif %}
+
+                            <p>Статус: {{ event.status }}</p>
+                        </article>
+                    {% else %}
+                        <p>События не найдены.</p>
+                    {% endfor %}
                 </div>
             </div>
 
+            <!-- Артисты -->
             <div class="result-section">
                 <h3>Артисты</h3>
+
                 <div class="result-content">
-                    <p>Здесь будут отображаться найденные артисты.</p>
+                    {% for artist in results.artists["items"] %}
+                        <article class="result-item">
+                            <h4>{{ artist.name }}</h4>
+
+                            {% if artist.description %}
+                                <p>{{ artist.description }}</p>
+                            {% endif %}
+                        </article>
+                    {% else %}
+                        <p>Артисты не найдены.</p>
+                    {% endfor %}
                 </div>
             </div>
 
+            <!-- Площадки -->
             <div class="result-section">
                 <h3>Площадки</h3>
+
                 <div class="result-content">
-                    <p>Здесь будут отображаться найденные площадки.</p>
+                    {% for venue in results.venues["items"] %}
+                        <article class="result-item">
+                            <h4>{{ venue.name }}</h4>
+
+                            {% if venue.formatted_address %}
+                                <p>{{ venue.formatted_address }}</p>
+                            {% endif %}
+
+                            {% if venue.description %}
+                                <p>{{ venue.description }}</p>
+                            {% endif %}
+                        </article>
+                    {% else %}
+                        <p>Площадки не найдены.</p>
+                    {% endfor %}
                 </div>
             </div>
 
+            <!-- Серии мероприятий -->
             <div class="result-section">
                 <h3>Серии мероприятий</h3>
+
                 <div class="result-content">
-                    <p>Здесь будут отображаться найденные серии.</p>
+                    {% for series in results.series["items"] %}
+                        <article class="result-item">
+                            <h4>{{ series.name }}</h4>
+
+                            {% if series.description %}
+                                <p>{{ series.description }}</p>
+                            {% endif %}
+                        </article>
+                    {% else %}
+                        <p>Серии не найдены.</p>
+                    {% endfor %}
                 </div>
             </div>
 
         </section>
 
-    </main>
+    {% endif %}
 
-    <footer class="footer">
-        <p>© 2026 Kazan Events</p>
-    </footer>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Kazan Events</p>
+</footer>
 
 </body>
 </html>
